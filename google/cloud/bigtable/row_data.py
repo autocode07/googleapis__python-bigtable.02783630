@@ -536,6 +536,8 @@ class PartialRowsData(object):
 
     def _update_cell(self, chunk):
         if self._cell is None:
+            self._cell.append_value(chunk.value)
+        else:
             qualifier = None
             if chunk.HasField("qualifier"):
                 qualifier = chunk.qualifier.value
@@ -553,8 +555,6 @@ class PartialRowsData(object):
             )
             self._copy_from_previous(self._cell)
             self._validate_cell_data_new_cell()
-        else:
-            self._cell.append_value(chunk.value)
 
     def _validate_cell_data_new_cell(self):
         cell = self._cell
